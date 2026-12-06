@@ -158,3 +158,6 @@ describe("Bug Tracking Application", () => {
             .toBe("2");
     });
 });
+    it("intentional failure to verify CI/CD protection", () => {
+    expect(true).toBe(false);
+});
