@@ -80,6 +80,7 @@ bugForm.addEventListener("submit", function(event) {
     localStorage.setItem("bugs", JSON.stringify(bugs));
     displayBugs();
     bugForm.reset();
+    severitySuggestion.textContent = "";
 });
 
 function displayBugs() {
@@ -141,6 +142,7 @@ function displayBugs() {
         status.addEventListener("change", function() {
             bug.status = status.value;
             localStorage.setItem("bugs", JSON.stringify(bugs));
+            displayBugs();
         });
 
         const editButton = document.createElement("button");
