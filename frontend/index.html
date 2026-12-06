@@ -11,6 +11,15 @@
     <h1>Bug Tracking Application</h1>
     <p>Report and manage software bugs.</p>
 
+    <h2>Bug Statistics</h2>
+
+    <div id="bugStats">
+        <p>Total Bugs: <span id="totalBugs">0</span></p>
+        <p>Open: <span id="openBugs">0</span></p>
+        <p>In Progress: <span id="progressBugs">0</span></p>
+        <p>Resolved: <span id="resolvedBugs">0</span></p>
+    </div>
+
     <h2>Submit a Bug Report</h2>
 
     <form id="bugForm">
@@ -44,6 +53,10 @@
     </form>
 
     <h2>Submitted Bugs</h2>
+    <label for="searchBug">Search Bugs:</label>
+    <input type="text" id="searchBug" placeholder="Search by title or description">
+
+    <br><br>
     <div class="filters">
         <label for="filterSeverity">Filter by Severity:</label>
         <select id="filterSeverity">
@@ -51,6 +64,7 @@
             <option value="Low">Low</option>
             <option value="Medium">Medium</option>
             <option value="High">High</option>
+            <option value="Critical">Critical</option>
         </select>
 
         <label for="filterStatus">Filter by Status:</label>

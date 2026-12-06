@@ -65,3 +65,43 @@ button:hover {
     max-width: 650px;
     margin: 20px auto;
 }
+
+#bugStats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#bugStats p {
+    flex: 1;
+    min-width: 120px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#bugStats span {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#totalBugs {
+    color: #333333;
+}
+
+#openBugs {
+    color: #dc2626;
+}
+
+#progressBugs {
+    color: #d97706;
+}
+
+#resolvedBugs {
+    color: #16a34a;
+}
