@@ -3,6 +3,7 @@ const bugForm = document.getElementById("bugForm");
 const bugList = document.getElementById("bugList");
 const filterSeverity = document.getElementById("filterSeverity");
 const filterStatus = document.getElementById("filterStatus");
+const searchBug = document.getElementById("searchBug");
 const severitySuggestion = document.getElementById("severitySuggestion");
 const applySuggestionButton = document.getElementById("applySuggestion");
 const severitySelect = document.getElementById("severity");
@@ -83,11 +84,26 @@ bugForm.addEventListener("submit", function(event) {
     severitySuggestion.textContent = "";
 });
 
+function updateStatistics() {
+    document.getElementById("totalBugs").textContent = bugs.length;
+
+    document.getElementById("openBugs").textContent =
+        bugs.filter(bug => bug.status === "Open").length;
+
+    document.getElementById("progressBugs").textContent =
+        bugs.filter(bug => bug.status === "In Progress").length;
+
+    document.getElementById("resolvedBugs").textContent =
+        bugs.filter(bug => bug.status === "Resolved").length;
+}
+
 function displayBugs() {
+    updateStatistics();
     bugList.innerHTML = "";
 
     const selectedSeverity = filterSeverity.value;
     const selectedStatus = filterStatus.value;
+    const searchText = searchBug.value.toLowerCase().trim();
 
     const filteredBugs = bugs.filter(function(bug) {
         const matchesSeverity =
@@ -96,7 +112,11 @@ function displayBugs() {
         const matchesStatus =
             selectedStatus === "All" || bug.status === selectedStatus;
 
-        return matchesSeverity && matchesStatus;
+        const matchesSearch =
+            bug.title.toLowerCase().includes(searchText) ||
+            bug.description.toLowerCase().includes(searchText);
+
+        return matchesSeverity && matchesStatus && matchesSearch;
         });
     filteredBugs.forEach(function(bug) {
         const bugCard = document.createElement("div");
@@ -176,7 +196,25 @@ function displayBugs() {
             localStorage.setItem("bugs", JSON.stringify(bugs));
             displayBugs();
         });
-        bugCard.append(heading, description, severity, status, editButton);
+        
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete Bug";
+        deleteButton.style.marginLeft = "10px";
+        deleteButton.style.padding = "8px 12px";
+        deleteButton.style.cursor = "pointer";
+
+        deleteButton.addEventListener("click", function() {
+            if (confirm("Are you sure you want to delete this bug?")) {
+                bugs = bugs.filter(function(item) {
+                    return item.id !== bug.id;
+                });
+
+                localStorage.setItem("bugs", JSON.stringify(bugs));
+                displayBugs();
+            }
+        });
+        
+        bugCard.append(heading, description, severity, status, editButton, deleteButton);
         bugList.appendChild(bugCard);
     });
 }
@@ -184,3 +222,4 @@ function displayBugs() {
 displayBugs();
 filterSeverity.addEventListener("change", displayBugs);
 filterStatus.addEventListener("change", displayBugs);
+searchBug.addEventListener("input", displayBugs);

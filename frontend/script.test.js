@@ -113,4 +113,48 @@ describe("Bug Tracking Application", () => {
         expect(bugs[0].status).toBe("Open");
     });
 
+    it("deletes a bug report", () => {
+        submitBug("Login issue", "Login failed", "High");
+
+        window.confirm = () => true;
+
+        const deleteButton = Array.from(
+            document.querySelectorAll("#bugList button")
+        ).find(button => button.textContent === "Delete Bug");
+
+        deleteButton.click();
+
+        expect(document.getElementById("bugList").children.length)
+            .toBe(0);
+
+        const bugs = JSON.parse(
+            window.localStorage.getItem("bugs")
+        );
+
+        expect(bugs.length).toBe(0);
+    });
+
+    it("searches bug reports", () => {
+        submitBug("Login issue", "Login failed", "High");
+        submitBug("Display issue", "Incorrect color", "Low");
+
+        const search = document.getElementById("searchBug");
+
+        search.value = "login";
+        search.dispatchEvent(new window.Event("input"));
+
+        expect(document.getElementById("bugList").children.length)
+            .toBe(1);
+
+        expect(document.getElementById("bugList").textContent)
+            .toContain("Login issue");
+    });
+
+    it("updates the bug statistics dashboard", () => {
+        submitBug("Login issue", "Login failed", "High");
+        submitBug("Display issue", "Incorrect color", "Low");
+
+        expect(document.getElementById("totalBugs").textContent)
+            .toBe("2");
+    });
 });
